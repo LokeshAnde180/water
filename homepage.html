@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSP Water Purification & Distribution</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>CSP: Water Purification & Distribution</h1>
+    <p>Track purification, schedule deliveries, and monitor tank health</p>
+    <p id="currentDate" class="date-display"></p>
+  </header>
+
+  <nav>
+    <button onclick="showTab('dashboard')">Dashboard</button>
+    <button onclick="showTab('purify')">Purify</button>
+    <button onclick="showTab('deliver')">Deliver</button>
+    <button onclick="showTab('logs')">Logs</button>
+  </nav>
+
+  <main id="dashboard" class="tab active">
+    <section class="card">
+      <h2>Overview</h2>
+      <div class="stats">
+        <div><strong>Last Purified:</strong> <span id="lastPurified">—</span></div>
+        <div><strong>Next Purification:</strong> <span id="nextPurify">—</span></div>
+        <div><strong>Pending Deliveries:</strong> <span id="pendingDeliveries">0</span></div>
+      </div>
+      <div id="purifyAlert" class="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2>Tank Monitor</h2>
+      <div class="tank-info">
+        <label>Level: <input type="range" id="tankLevel" min="0" max="100" value="75" /> <span id="tankLevelVal">75%</span></label>
+        <label>Turbidity: <input type="number" id="tankTurbidity" min="0" step="0.1" value="2.5" /> NTU</label>
+        <button onclick="updateTank()">Update</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="purify" class="tab">
+    <section class="card">
+      <h2>Record Purification</h2>
+      <form id="purifyForm" onsubmit="recordPurification(event)">
+        <label>Date: <input type="date" id="purifyDate" /></label>
+        <div>
+          <label><input type="checkbox" id="methodTraditional" checked /> Traditional</label>
+          <label><input type="checkbox" id="methodEco" /> Eco-friendly</label>
+        </div>
+        <label>Notes: <textarea id="purifyNotes" rows="3"></textarea></label>
+        <button type="submit">Record Purification</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="deliver" class="tab">
+    <section class="card">
+      <h2>Schedule Delivery</h2>
+      <form id="deliveryForm" onsubmit="scheduleDelivery(event)">
+        <label>Date: <input type="date" id="delDate" /></label>
+        <label>Time: <input type="time" id="delTime" value="09:00" /></label>
+        <label>Recipient: <input type="text" id="delRecipient" placeholder="Household or Contact" /></label>
+        <label>Volume (L): <input type="number" id="delVolume" min="1" value="20" /></label>
+        <button type="submit">Schedule</button>
+      </form>
+      <div id="deliveriesList"></div>
+    </section>
+  </main>
+
+  <main id="logs" class="tab">
+    <section class="card">
+      <h2>Logs</h2>
+      <h3>Purifications</h3>
+      <ul id="purifyLogs"></ul>
+      <h3>Deliveries</h3>
+      <ul id="deliveryLogs"></ul>
+      <button onclick="exportData()">Export Data</button>
+      <button onclick="clearData()">Clear All</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
